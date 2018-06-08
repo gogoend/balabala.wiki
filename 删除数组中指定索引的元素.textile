@@ -1,0 +1,24 @@
+//删除数组中指定索引的元素
+//这种方法大概相当于重新构造一下原来的数组
+//给原型添加删除元素的方法
+Array.prototype.deleteByIndex = function (index) {
+    //首先判断一下输入的index值是否合法：
+    //1、必须是数字
+    //2、值必须小于数组的长度
+    if (isNaN(index) || index > this.length) { return false; }
+    //进入for循环，遍历数组
+    for (var i = 0, n = 0; i < this.length; i++) {
+        //若当前累加值i不等于要删除的数组的索引
+        if (this[i] != this[index]) {
+            //那么就把当前的元素重新添加到当前数组的起始端
+            //若当前累加值i等于要删除的数组的索引，这里就不再把要删除的元素放回原来的数组，这就达到了删除的目的
+            this[n++] = this[i]
+        }
+    }
+    //重新设置数组长度，将长度-1
+    this.length -= 1;
+    //返回删除完毕的数组
+    return this;
+}
+zzzz = Array('香蕉', '橘子', '热水', '菠萝', '桃子');
+zzzz.deleteByIndex(3);
